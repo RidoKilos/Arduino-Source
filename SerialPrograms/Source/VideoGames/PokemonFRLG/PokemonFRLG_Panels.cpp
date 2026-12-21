@@ -16,6 +16,7 @@
 #include "Programs/Farming/PokemonFRLG_HeldItemFarmer-SafariZone.h"
 #include "Programs/Farming/PokemonFRLG_ItemDuplication.h"
 #include "Programs/Farming/PokemonFRLG_NuggetBridgeFarmer.h"
+#include "Programs/Farming/PokemonFRLG_SlotMachineFarmer.h"
 #include "Programs/Farming/PokemonFRLG_PickupFarmer.h"
 #include "Programs/Farming/PokemonFRLG_EvTrainer.h"
 #include "Programs/ShinyHunting/PokemonFRLG_GiftReset.h"
@@ -64,6 +65,7 @@ std::vector<PanelEntry> PanelListFactory::make_panels() const{
 
     ret.emplace_back("---- Farming ----");
     ret.emplace_back(make_SingleSwitchProgram<NuggetBridgeFarmer>());
+    ret.emplace_back(make_SingleSwitchProgram<SlotMachineFarmer>());
     ret.emplace_back(make_SingleSwitchProgram<PickupFarmer>());
     ret.emplace_back(make_SingleSwitchProgram<EvTrainer>());
     ret.emplace_back(make_SingleSwitchProgram<HeldItemFarmerSafariZone>());
