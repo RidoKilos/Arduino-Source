@@ -27,7 +27,9 @@ inline int state_wrap(int state){
 }
 
 constexpr int N = NUM_STATES;
-constexpr double NOMINAL_FPS = 59.7275;
+//  Starting guess for the game's frame rate; refined from the reel readings during the session.
+//  The Switch release runs at about 60.0 fps (GBA hardware: 59.7275).
+constexpr double INITIAL_FPS = 60.0;
 
 inline int wrap21(int x){
     return ((x % REEL_LENGTH) + REEL_LENGTH) % REEL_LENGTH;
@@ -37,7 +39,7 @@ inline int circular_distance(int a, int b){
     return std::min(d, N - d);
 }
 
-//  CalcPayout() at bet 3 (all five lines). Returns coins.
+//  Coins paid at bet 3 (all five lines).
 inline int slot_payout(const int stop[3]){
     //  Payout ranks: 0 none, 1 cherry2, 2 cherry3, 3 magnemite/shellder, 4 pikachu/psyduck, 5 rocket, 6 seven
     static const int PAYOUT[7] = {0, 2, 6, 8, 15, 100, 300};
@@ -71,19 +73,16 @@ inline int slot_payout(const int stop[3]){
 }
 
 
-//  Fits F(t) = fps * (t - t0) from readings of F modulo 63 (reel states).
-//  Robust to misreads: the line is chosen by consensus (most readings within 2 frames at the prior slope),
-//  every reading is unwrapped against that line (no chaining, so one bad reading cannot shift later ones), and
-//  the final least-squares fit uses only the agreeing readings. F itself is only meaningful modulo 63.
-//  The 60 Hz capture aliases with the game's ~60 fps, so the slope of a single spin's readings is only good to
-//  about +-0.3 fps (unbiased across spins, but not within one). The fit therefore keeps the slope at the prior
-//  (the session's frame rate, FrameRateEstimate) and fits only the intercept; the spin's own least-squares
-//  slope is reported separately (slope_estimate) to refine the session estimate.
+//  Fits F(t) = fps * (t - t0) from readings of F modulo 63 (reel states), robust to misreads: the line is
+//  chosen by consensus, readings are unwrapped against it, and only agreeing readings are fitted.
+//  The 60 Hz capture aliases with the game's ~60 fps, so one spin's slope is only good to about +-0.3 fps.
+//  The fit keeps the slope at the session's frame rate (FrameRateEstimate) and fits only the intercept;
+//  the spin's own slope is reported separately (slope_estimate) to refine that estimate.
 class PhaseFit{
 public:
     static constexpr double SLOPE_SPAN = 2.0;
 
-    explicit PhaseFit(double prior_fps = NOMINAL_FPS)
+    explicit PhaseFit(double prior_fps = INITIAL_FPS)
         : m_prior(prior_fps)
         , m_fps(prior_fps)
     {}
@@ -230,14 +229,13 @@ private:
 };
 
 
-//  The game's frame rate over the session: mean of the per-spin slope estimates (ignoring gross outliers).
-//  A spin's slope is biased by where in the capture/game beat it happened, but that averages out exactly over
-//  spins, so the plain mean is unbiased (a median or trimmed mean is not: the per-spin distribution is skewed).
+//  The game's frame rate over the session: mean of the per-spin slope estimates, ignoring gross outliers.
+//  (Not a median or trimmed mean: the per-spin distribution is skewed by capture aliasing.)
 class FrameRateEstimate{
 public:
     double fps() const{
         if (m_samples.empty()){
-            return NOMINAL_FPS;
+            return INITIAL_FPS;
         }
         std::vector<double> v = m_samples;
         std::sort(v.begin(), v.end());

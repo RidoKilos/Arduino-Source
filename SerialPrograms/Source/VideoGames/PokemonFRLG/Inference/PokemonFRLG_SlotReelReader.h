@@ -14,8 +14,8 @@
 #ifndef PokemonAutomation_PokemonFRLG_SlotReelReader_H
 #define PokemonAutomation_PokemonFRLG_SlotReelReader_H
 
-#include <array>
 #include <stdint.h>
+#include <array>
 #include "PokemonFRLG_SlotMachineData.h"
 
 namespace PokemonAutomation{

@@ -9,12 +9,12 @@
  *    since the spin started. Reel 1's window is never ambiguous, so its readings give F (mod 63); a robust fit
  *    of (video timestamp, F) gives t0 and the game's real frame rate. Reels 2/3 (whose windows can be
  *    ambiguous) are identified by scoring all their readings jointly against the fitted timeline.
- *  - A press is aimed so the game sees reel state 3n+1 (the middle of the 3-frame window in which
- *    GetNextReelPosition() == n). The press time is t0 + F/fps + offset; the offset absorbs capture, controller
+ *  - A press is aimed so the game sees reel state 3n+1 (the middle of the 3-frame window in which the
+ *    reel stops at position n). The press time is t0 + F/fps + offset; the offset absorbs capture, controller
  *    and game input latency and is self-calibrated from where reel 2 stops (on time, it stops exactly on its
  *    target 99% of the time; late/early shows up as a consistent one-position error).
- *  - Targets come from a policy solved offline (GameCornerSlots/sim): press reel 1 at n0, then reel 2 at
- *    n1[d0], then reel 3 at n2[d0][d1], where d0/d1 are where the earlier reels stopped.
+ *  - Targets come from a policy solved offline: press reel 1 at n0, then reel 2 at n1[d0], then reel 3 at
+ *    n2[d0][d1], where d0/d1 are where the earlier reels stopped.
  */
 
 #include <algorithm>

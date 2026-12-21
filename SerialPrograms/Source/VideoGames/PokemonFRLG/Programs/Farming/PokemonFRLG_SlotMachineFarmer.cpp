@@ -99,7 +99,7 @@ SlotMachineFarmer::SlotMachineFarmer()
     , PRESS_OFFSET(
         "<b>Press Offset (ms):</b><br>Latency correction added to every press. Auto-calibration updates this; "
         "once it is stable you can turn calibration off.",
-        LockMode::UNLOCK_WHILE_RUNNING,
+        LockMode::LOCK_WHILE_RUNNING,
         -100, -1000, 1000
     )
     , AUTO_CALIBRATE(
