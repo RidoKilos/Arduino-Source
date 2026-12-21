@@ -3,6 +3,15 @@
 Farms coins at the Celadon Game Corner slot machines by timing reel presses from the video feed.
 Written with Claude Code; tested on a Switch 2 (LeafGreen, English) with an ESP32-S3 controller and a 1080p capture card.
 
+## What to expect: misses are normal
+- Not every spin is a jackpot. About half of all spins can't be won with any timing, so losing spins and
+  losing streaks are expected, not a timing problem.
+- About 40% of spins are 7-7-7 jackpots (308 coins each for a 3-coin bet), so it comes out well ahead on
+  average: about +125 coins per spin.
+- From almost no coins to the 9,999 cap takes about 12 minutes.
+- The log reports any presses that land off target; occasional ones during the first ~20 spins are the
+  timing calibration.
+
 ## Why it works
 This is our understanding of the game's slot logic, from studying how the machine behaves; the percentages are
 approximate.

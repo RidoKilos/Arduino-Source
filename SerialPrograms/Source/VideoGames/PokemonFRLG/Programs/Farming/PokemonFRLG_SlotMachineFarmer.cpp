@@ -76,8 +76,11 @@ SlotMachineFarmer::SlotMachineFarmer()
         "<b>Setup:</b> LeafGreen, sit at any Game Corner slot machine so the reels are on screen (betting phase). "
         "Have at least 3 coins. Default borders/game box. The program bets with Down (R does not bet in the "
         "default HELP button mode).<br>"
-        "The first ~20 spins calibrate timing (Press Offset); afterwards it plays the solved policy: about 40% "
-        "of all spins are 7-7-7 jackpots."
+        "The first ~20 spins calibrate timing (Press Offset).<br><br>"
+        "<b>Misses are normal. Not every spin is a jackpot.</b> When a spin starts, the game secretly decides "
+        "whether it can win, and about half of all spins can't be won with any timing. Expect about 40% of spins "
+        "to be 7-7-7 jackpots, with losing streaks in between. It comes out well ahead on average (about +125 "
+        "coins per spin): from almost no coins to the 9,999 cap takes about 12 minutes."
     )
     , STOP_AFTER_CURRENT("Spin")
     , NUM_SPINS(
