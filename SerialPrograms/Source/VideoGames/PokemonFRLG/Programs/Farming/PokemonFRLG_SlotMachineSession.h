@@ -3,8 +3,7 @@
  *  From: https://github.com/PokemonAutomation/
  *
  *  The Slot Machine Farmer's control loop, independent of the program framework: it talks to the console only
- *  through SlotIO (video frames, button presses, waits, logging). The program provides a SlotIO backed by the
- *  real console; tests drive the same loop with a simulated slot machine.
+ *  through SlotIO (video frames, button presses, waits, logging), so it can also be driven by a simulator.
  */
 
 #ifndef PokemonAutomation_PokemonFRLG_SlotMachineSession_H

@@ -4,13 +4,16 @@ Farms coins at the Celadon Game Corner slot machines by timing reel presses from
 Written with Claude Code; tested on a Switch 2 (LeafGreen, English) with an ESP32-S3 controller and a 1080p capture card.
 
 ## Why it works
+This is our understanding of the game's slot logic, from studying how the machine behaves; the percentages are
+approximate.
 - When a spin starts, the machine secretly decides what kind of result it will allow (nothing, cherries,
   Magnemite/Shellder, Pikachu/Psyduck, Rocket or 7). The reels then nudge themselves to produce or avoid that result.
 - For the cherry and Magnemite/Shellder outcomes (roughly 40% of spins), the game doesn't stop reels 2 and 3 from
   lining up 7s, so they stop exactly where they're pressed. Aiming all three reels at 7s turns those spins into
   7-7-7 jackpots (300 coins + line wins at bet 3).
 - A 7 outcome stays pending until it's won, so those spins are also always won.
-- Roughly half of all spins can't be won with any timing; they just cost the 3-coin bet.
+- Roughly half of all spins can't be won with any timing; they just cost the 3-coin bet. In practice about 40%
+  of spins end up as jackpots.
 - The program can't see the hidden outcome. It uses a fixed press policy (where to stop reel 1, then reels 2 and 3
   depending on where the earlier reels landed) that maximises the expected payout, solved offline.
 

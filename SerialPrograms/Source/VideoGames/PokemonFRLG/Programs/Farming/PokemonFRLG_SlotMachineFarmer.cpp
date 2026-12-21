@@ -76,7 +76,7 @@ SlotMachineFarmer::SlotMachineFarmer()
         "<b>Setup:</b> LeafGreen, sit at any Game Corner slot machine so the reels are on screen (betting phase). "
         "Have at least 3 coins. Default borders/game box. The program bets with Down (R does not bet in the "
         "default HELP button mode).<br>"
-        "The first ~20 spins calibrate timing (Press Offset); afterwards it plays the solved policy: roughly half "
+        "The first ~20 spins calibrate timing (Press Offset); afterwards it plays the solved policy: about 40% "
         "of all spins are 7-7-7 jackpots."
     )
     , STOP_AFTER_CURRENT("Spin")

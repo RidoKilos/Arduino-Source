@@ -11,8 +11,8 @@
  *    ambiguous) are identified by scoring all their readings jointly against the fitted timeline.
  *  - A press is aimed so the game sees reel state 3n+1 (the middle of the 3-frame window in which the
  *    reel stops at position n). The press time is t0 + F/fps + offset; the offset absorbs capture, controller
- *    and game input latency and is self-calibrated from where reel 2 stops (on time, it stops exactly on its
- *    target 99% of the time; late/early shows up as a consistent one-position error).
+ *    and game input latency and is self-calibrated from where reel 2 stops (on time, it stops on its target
+ *    almost every time; late/early shows up as a consistent one-position error).
  *  - Targets come from a policy solved offline: press reel 1 at n0, then reel 2 at n1[d0], then reel 3 at
  *    n2[d0][d1], where d0/d1 are where the earlier reels stopped.
  */
