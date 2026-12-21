@@ -253,8 +253,19 @@ SlotSessionResult run_slot_session(
                 }
                 stop[r] = last_state / 3;
                 rest[r] = last_state;
-                if (slot_state_wrap(pressed_state - last_state) > 18){
-                    io.log("Reel " + itos(r + 1) + " stopped far from its target (timing is off).", SlotLogLevel::WARNING);
+                //  States travelled after the intended press: normally 0..12 (stop offset 0..4 positions).
+                //  One position early/late gives -3 / +15 (calibration probes do that on purpose); warn only
+                //  beyond that, where the press timing itself is clearly off.
+                int travelled = slot_state_wrap(pressed_state - last_state);
+                if (travelled > N / 2){
+                    travelled -= N;
+                }
+                if (travelled < -4 || travelled > 16){
+                    io.log(
+                        "Reel " + itos(r + 1) + " stopped " + itos(travelled) +
+                        " frames away from the intended press (expected 0 to 12): press timing is off.",
+                        SlotLogLevel::WARNING
+                    );
                 }
                 if (config.save_debug_frames){
                     io.save_frame(itos((int64_t)spin) + "-reel" + itos(r + 1));
