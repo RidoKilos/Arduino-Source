@@ -27,6 +27,7 @@ struct SlotConfig{
     int64_t stop_at_coins = 9990;
     bool fast_payout = true;
     bool save_debug_frames = false;
+    bool rng_mode = false;          //  Work out the RNG state, then start spins on jackpot frames.
 };
 
 struct SlotStats{

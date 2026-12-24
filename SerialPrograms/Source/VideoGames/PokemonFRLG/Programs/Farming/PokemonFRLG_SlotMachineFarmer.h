@@ -48,6 +48,7 @@ private:
     SimpleIntegerOption<int32_t> PRESS_OFFSET;
     BooleanCheckBoxOption AUTO_CALIBRATE;
     BooleanCheckBoxOption FAST_PAYOUT;
+    BooleanCheckBoxOption RNG_MODE;
     BooleanCheckBoxOption SAVE_DEBUG_FRAMES;
     GoHomeWhenDoneOption GO_HOME_WHEN_DONE;
 
