@@ -117,6 +117,14 @@ SlotMachineFarmer::SlotMachineFarmer()
         LockMode::UNLOCK_WHILE_RUNNING,
         true
     )
+    , RNG_MODE(
+        "<b>RNG Mode (experimental):</b><br>Work out the game's random numbers, then start each spin when it can be a "
+        "jackpot. The first 20-40 spins are normal play. The search then uses the whole CPU, usually for up to a minute "
+        "or two, with 2 coins bet. After that nearly every spin is a jackpot. For best results, leave the slot machine "
+        "and sit down again before starting, and don't use the computer for anything heavy.",
+        LockMode::LOCK_WHILE_RUNNING,
+        false
+    )
     , SAVE_DEBUG_FRAMES(
         "<b>Save Debug Frames:</b><br>Save a screenshot of every reel stop to DebugDumps/ (for troubleshooting).",
         LockMode::UNLOCK_WHILE_RUNNING,
@@ -138,6 +146,7 @@ SlotMachineFarmer::SlotMachineFarmer()
     PA_ADD_OPTION(PRESS_OFFSET);
     PA_ADD_OPTION(AUTO_CALIBRATE);
     PA_ADD_OPTION(FAST_PAYOUT);
+    PA_ADD_OPTION(RNG_MODE);
     PA_ADD_OPTION(SAVE_DEBUG_FRAMES);
     PA_ADD_OPTION(GO_HOME_WHEN_DONE);
     PA_ADD_OPTION(NOTIFICATIONS);
@@ -315,6 +324,7 @@ void SlotMachineFarmer::program(SingleSwitchProgramEnvironment& env, ProControll
     SlotReelReader reader;
     SlotConfig config;
     config.start_coins = START_COINS;
+    config.rng_mode = RNG_MODE;
 
     try{
         run_slot_session(io, reader, config, PRESS_OFFSET.current_value(), AUTO_CALIBRATE);
